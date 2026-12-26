@@ -1,11 +1,15 @@
-local root_dir = vim.fs.root(0, { 'gradlew', 'mvnw', 'settings.gradle', 'settings.gradle.kts', 'pom.xml', 'build.gradle', '.git' })
+local root_dir = vim.fs.root(0, {
+  { 'gradlew', 'mvnw', 'settings.gradle', 'settings.gradle.kts' },
+  { 'pom.xml', 'build.gradle', 'build.gradle.kts' },
+  '.git',
+})
 if not root_dir then return end
 
 local cmd = {
   'jdtls',
   '--jvm-arg=-javaagent:' .. vim.fn.stdpath 'data' .. '/mason/share/jdtls/lombok.jar',
   '-data',
-  vim.fn.stdpath 'cache' .. '/jdtls/workspace/' .. vim.fn.fnamemodify(root_dir, ':t'),
+  vim.fn.stdpath 'cache' .. '/jdtls/workspace/' .. vim.fn.fnamemodify(root_dir, ':t') .. '-' .. vim.fn.sha256(root_dir):sub(1, 8),
 }
 
 if vim.g.jdtls_java_home == nil and vim.fn.executable '/usr/libexec/java_home' == 1 then

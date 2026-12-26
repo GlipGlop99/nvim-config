@@ -87,7 +87,13 @@ local servers = {
     end,
   },
 
-  kotlin_lsp = {},
+  kotlin_lsp = {
+    root_markers = {
+      { 'gradlew', 'settings.gradle', 'settings.gradle.kts', 'workspace.json' },
+      { 'pom.xml', 'build.gradle', 'build.gradle.kts' },
+      '.git',
+    },
+  },
 
   tinymist = {
     root_markers = { 'typst.toml', '.git' },
