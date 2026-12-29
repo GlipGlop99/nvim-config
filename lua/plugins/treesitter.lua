@@ -12,7 +12,7 @@ vim.api.nvim_create_autocmd('PackChanged', {
 
 vim.pack.add {
   { src = 'https://github.com/nvim-treesitter/nvim-treesitter', version = 'main' },
-  'https://github.com/nvim-treesitter/nvim-treesitter-textobjects',
+  { src = 'https://github.com/nvim-treesitter/nvim-treesitter-textobjects', version = 'main' },
 }
 
 local ts = require 'nvim-treesitter'
@@ -27,6 +27,7 @@ end
 
 local available = ts.get_available()
 vim.api.nvim_create_autocmd('FileType', {
+  group = vim.api.nvim_create_augroup('treesitter-attach', { clear = true }),
   callback = function(args)
     local lang = vim.treesitter.language.get_lang(args.match)
     if not lang then return end
@@ -34,7 +35,10 @@ vim.api.nvim_create_autocmd('FileType', {
     if vim.treesitter.language.add(lang) then
       attach(args.buf, lang)
     elseif vim.tbl_contains(available, lang) then
-      ts.install(lang):await(function() attach(args.buf, lang) end)
+      ts.install(lang):await(function(err, ok)
+        if err or not ok or not vim.api.nvim_buf_is_valid(args.buf) then return end
+        attach(args.buf, lang)
+      end)
     end
   end,
 })
