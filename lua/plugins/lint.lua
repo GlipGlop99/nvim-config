@@ -4,6 +4,7 @@ local lint = require 'lint'
 lint.linters_by_ft = {
   markdown = { 'markdownlint-cli2' },
   kotlin = { 'ktlint' },
+  go = { 'golangcilint' },
 }
 
 lint.linters.ktlint.args = { '--reporter=json', '--stdin', '--editorconfig=' .. vim.fn.expand '~/.config/ktlint/.editorconfig' }

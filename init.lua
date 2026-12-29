@@ -61,16 +61,6 @@ vim.diagnostic.config {
 
   virtual_text = false,
   virtual_lines = { current_line = true },
-
-  jump = {
-    on_jump = function(_, bufnr)
-      vim.diagnostic.open_float {
-        bufnr = bufnr,
-        scope = 'cursor',
-        focus = false,
-      }
-    end,
-  },
 }
 
 vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')

@@ -6,23 +6,7 @@ vim.pack.add {
   'https://github.com/mfussenegger/nvim-jdtls',
 }
 
-require('fidget').setup {
-  progress = {
-    suppress_on_insert = true,
-    poll_rate = 0.5,
-    ignore_done_already = true,
-    ignore_empty_message = true,
-    display = {
-      done_ttl = 0.5,
-    },
-  },
-  notification = {
-    window = {
-      winblend = 0,
-      border = 'rounded',
-    },
-  },
-}
+require('fidget').setup { notification = { window = { winblend = 0, border = 'rounded' } } }
 
 vim.api.nvim_create_autocmd('LspAttach', {
   group = vim.api.nvim_create_augroup('lsp-attach', { clear = true }),
@@ -98,6 +82,8 @@ local servers = {
     },
   },
 
+  gopls = {},
+
   tinymist = {
     root_markers = { 'typst.toml', '.git' },
   },
@@ -114,6 +100,9 @@ require('mason-tool-installer').setup {
     'ktlint',
     'markdownlint-cli2',
     'tinymist',
+    'gopls',
+    'goimports',
+    'golangci-lint',
   },
 }
 
