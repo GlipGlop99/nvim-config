@@ -52,23 +52,11 @@ require('nvim-treesitter-textobjects').setup {
   },
 }
 
-vim.keymap.set(
-  { 'v', 'o' },
-  'af',
-  function() require('nvim-treesitter-textobjects.select').select_textobject('@function.outer', 'textobjects') end,
-  { desc = 'Select around function' }
-)
-vim.keymap.set(
-  { 'v', 'o' },
-  'if',
-  function() require('nvim-treesitter-textobjects.select').select_textobject('@function.inner', 'textobjects') end,
-  { desc = 'Select inside function' }
-)
+local function map(mode, key, module, method, query, desc)
+  vim.keymap.set(mode, key, function() require('nvim-treesitter-textobjects.' .. module)[method](query) end, { desc = desc })
+end
 
-vim.keymap.set('n', '<A-S-j>', function() require('nvim-treesitter-textobjects.swap').swap_next '@function.outer' end, { desc = 'Swap function with next' })
-vim.keymap.set(
-  'n',
-  '<A-S-k>',
-  function() require('nvim-treesitter-textobjects.swap').swap_previous '@function.outer' end,
-  { desc = 'Swap function with previous' }
-)
+map({ 'v', 'o' }, 'af', 'select', 'select_textobject', '@function.outer', 'Select around function')
+map({ 'v', 'o' }, 'if', 'select', 'select_textobject', '@function.inner', 'Select inside function')
+map('n', '<A-S-j>', 'swap', 'swap_next', '@function.outer', 'Swap function with next')
+map('n', '<A-S-k>', 'swap', 'swap_previous', '@function.outer', 'Swap function with previous')

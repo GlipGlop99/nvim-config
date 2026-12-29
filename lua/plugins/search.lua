@@ -1,7 +1,7 @@
 vim.pack.add { 'https://github.com/ibhagwan/fzf-lua' }
 
 local fzf = require 'fzf-lua'
-fzf.setup { file_ignore_patterns = { 'build/', 'node_modules/' } }
+fzf.setup { file_ignore_patterns = { '^build/', '/build/', 'node_modules/' } }
 fzf.register_ui_select()
 
 vim.keymap.set('n', '<leader>sh', fzf.helptags, { desc = '[S]earch [H]elp' })
