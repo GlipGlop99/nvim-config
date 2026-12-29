@@ -40,8 +40,6 @@ vim.o.inccommand = 'split'
 
 vim.o.cursorline = true
 
-vim.o.spell = true
-
 vim.o.scrolloff = 10
 
 vim.o.confirm = true
@@ -85,18 +83,10 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   callback = function() vim.hl.hl_op() end,
 })
 
-vim.api.nvim_create_autocmd('TermOpen', {
-  desc = 'Disable spell in terminal',
-  callback = function() vim.wo.spell = false end,
-})
-
-vim.api.nvim_create_autocmd('VimLeavePre', {
-  desc = 'Kill all terminal buffers on exit',
-  callback = function()
-    for _, buf in ipairs(vim.api.nvim_list_bufs()) do
-      if vim.bo[buf].buftype == 'terminal' then vim.api.nvim_buf_delete(buf, { force = true }) end
-    end
-  end,
+vim.api.nvim_create_autocmd('FileType', {
+  desc = 'Enable spell check',
+  pattern = { 'markdown', 'typst', 'gitcommit', 'text', 'go', 'java', 'kotlin', 'lua', 'python', 'sh', 'zsh', 'toml' },
+  callback = function() vim.wo[0][0].spell = true end,
 })
 
 require 'plugins.ui'
