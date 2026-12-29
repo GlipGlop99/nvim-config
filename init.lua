@@ -11,7 +11,7 @@ vim.o.mouse = 'a'
 vim.o.showmode = false
 
 vim.o.clipboard = 'unnamedplus'
-vim.g.clipboard = 'osc52'
+if vim.env.SSH_TTY then vim.g.clipboard = 'osc52' end
 
 vim.o.breakindent = true
 
@@ -75,7 +75,7 @@ vim.diagnostic.config {
 
 vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
 
-vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostic [Q]uickfix list' })
+vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostic location list' })
 
 vim.keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
 
